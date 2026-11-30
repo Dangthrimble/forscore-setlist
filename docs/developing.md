@@ -85,3 +85,16 @@ tags must match `vMAJOR.MINOR.PATCH`.
 The release binaries stamp `--version` from the tag. `go install …@latest`
 remains the documented install path; those binaries report the module version
 from the install. A local `go build` reports `dev`.
+
+## Template synchronisation
+
+Shared files are kept aligned with the private `go-cli-template` repository.
+The list is in [`scripts/shared-files.txt`](../scripts/shared-files.txt).
+
+```bash
+./scripts/sync-shared.sh --template ../go-cli-template --check
+```
+
+Use `--update` to copy the template versions into this repository, then review
+the diff and run the checks above. `.template-version` records the template
+commit used for the last synchronisation.
