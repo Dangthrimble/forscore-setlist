@@ -8,3 +8,6 @@
 .vscode/
 *.swp
 *~
+
+# Generated in place when converting the testdata fixture
+internal/convert/testdata/* (forScore12plus).4ss
