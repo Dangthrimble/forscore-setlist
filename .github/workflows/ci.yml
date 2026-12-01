@@ -40,8 +40,9 @@ jobs:
         include:
           - platform: macos-intel
             runner: macos-15-intel
+          # macos-26 ARM avoids the older macos-15 runner pool.
           - platform: macos-apple-silicon
-            runner: macos-15
+            runner: macos-26
           - platform: windows-x64
             runner: windows-2025
           - platform: windows-arm64
@@ -51,7 +52,7 @@ jobs:
           - platform: linux-arm64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 10
     defaults:
       run:
         shell: bash
@@ -66,6 +67,8 @@ jobs:
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
+          # Avoid post-job cache cleanup on the flaky macOS ARM runner.
+          cache: ${{ matrix.platform != 'macos-apple-silicon' }}
 
       - run: go mod download
       - run: go mod verify
