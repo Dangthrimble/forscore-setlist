@@ -18,6 +18,8 @@
 | 2026-11-21 | Added the shared repository-settings script, Dependabot, issue and pull-request templates, and the security policy. |
 | 2026-11-28 | Backported the template's generic `repository.json`-driven settings script with private-repository handling and automatic ruleset creation. |
 | 2026-11-28 | Added the 100-entry input limit and bounds for compressed/decompressed size, object-graph depth and title/path length; added boundary, malformed-input and fuzz tests. |
+| 2026-11-30 | Backported `sync-shared.sh`, `shared-files.txt` and `.template-version` from the Go CLI template. |
+| 2026-12-01 | Added a mixed-item fixture covering scores, placeholders, item bookmarks and page bookmarks. Documented the Open Setlist 1.0 schema and its lack of bookmark page-range attributes. |
 
 ## Design notes
 

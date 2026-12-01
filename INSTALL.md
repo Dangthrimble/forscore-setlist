@@ -8,8 +8,8 @@ them.
 Prefer a numbered release from the repository’s
 [Releases page](https://github.com/Dangthrimble/forscore-setlist/releases).
 Download the archive for your computer, for example
-`forscore-setlist-v0.1.2-macos-apple-silicon.zip` or
-`forscore-setlist-v0.1.2-windows-x64.zip`.
+`forscore-setlist-v0.1.3-macos-apple-silicon.zip` or
+`forscore-setlist-v0.1.3-windows-x64.zip`.
 
 Extract the archive and keep the extracted folder together. It contains:
 
@@ -28,14 +28,29 @@ Each archive has a `.zip.sha256` file, and the release provides a combined
 `SHA256SUMS.txt`. Compare the checksum before extracting:
 
 ```sh
-shasum -a 256 forscore-setlist-v0.1.2-macos-apple-silicon.zip
+shasum -a 256 forscore-setlist-v0.1.3-macos-apple-silicon.zip
 ```
 
 On Linux, use `sha256sum` with the downloaded filename. In PowerShell, use:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath 'forscore-setlist-v0.1.2-windows-x64.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'forscore-setlist-v0.1.3-windows-x64.zip'
 ```
+
+Checksums detect changed or incomplete files; they do not provide a publisher
+signature.
+
+## Unsigned builds
+
+These packages have no Apple Developer ID signature or notarisation, and the
+Windows executables have no publisher signature. macOS may require an explicit
+approval before first use. For a download you have verified and trust, follow
+Apple's
+[instructions for opening an unnotarised app](https://support.apple.com/en-gb/102445).
+
+Windows or a managed computer's policy, such as SmartScreen, may also require
+approval to run the executables. Only approve a download when its checksum
+matches the release.
 
 ## Run the programs
 
