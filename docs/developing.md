@@ -41,7 +41,7 @@ archive plus a `.zip.sha256` file.
 go run ./cmd/buildpackage \
   -binary dist/bin/4ss2open4ss \
   -binary dist/bin/txt2open4ss \
-  -version v0.1.2 -out dist/packages
+  -version v0.1.3 -out dist/packages
 ```
 
 Archives are named `forscore-setlist-v<version>-<platform>.zip` for all six
