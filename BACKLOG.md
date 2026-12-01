@@ -17,3 +17,10 @@ Order does not imply priority. Completed work and decisions are recorded in
 - Promote `convert` to a public package if a second consumer appears.
 - Represent native bookmark page ranges if a future Open Setlist version adds
   attributes for `First Page` and `Last Page`.
+- Distribution stays as manual ZIP installs from numbered GitHub Releases.
+  Dedicated installers and automatic updates are deferred.
+- Signing and notarisation are deferred until distribution reaches non-technical
+  users, a public release requirement appears, or Gatekeeper/SmartScreen friction
+  becomes a support burden. Release checksums check integrity only.
+- A download website is deferred while GitHub Releases and `INSTALL.md` are
+  sufficient.
