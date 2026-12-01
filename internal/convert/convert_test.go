@@ -165,3 +165,71 @@ func TestFromText(t *testing.T) {
 		t.Fatalf("missing XML declaration:\n%s", out[:80])
 	}
 }
+
+func TestFromNativeMixedItemTypes(t *testing.T) {
+	path := filepath.Join("testdata", "2026-12-01 Mixed Items.4ss")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := FromNative(data, SetlistTitle(path))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	type item struct {
+		XMLName xml.Name
+		Title   string `xml:"title,attr"`
+		Path    string `xml:"path,attr"`
+	}
+	var parsed struct {
+		Kind    string `xml:"kind,attr"`
+		Version string `xml:"version,attr"`
+		Title   string `xml:"title,attr"`
+		Items   []item `xml:",any"`
+	}
+	if err := xml.Unmarshal(out, &parsed); err != nil {
+		t.Fatalf("unmarshal result: %v\n%s", err, out)
+	}
+	if parsed.Kind != "setlist" || parsed.Version != "1.0" {
+		t.Fatalf("root attrs: kind=%q version=%q", parsed.Kind, parsed.Version)
+	}
+	if parsed.Title != "2026-12-01 Mixed Items" {
+		t.Fatalf("title: %q", parsed.Title)
+	}
+
+	want := []struct {
+		kind  string
+		title string
+		path  string
+	}{
+		{
+			kind:  "score",
+			title: "A Brighter Light Now Shines ~ ChWo_JoRa[A]+",
+			path:  "A Brighter Light Now Shines ~ ChWo_JoRa[A]+.pdf",
+		},
+		{
+			kind:  "placeholder",
+			title: "Placeholder",
+		},
+		{
+			kind:  "bookmark",
+			title: "Ar Hyd Y Nos",
+			path:  "Welsh Hymn Medley ~ Var_Var[Eb]+.pdf",
+		},
+		{
+			kind:  "bookmark",
+			title: "Angels We Have Heard On High Frontmatter",
+			path:  "Angels We Have Heard On High ~ _DaFo [G]+.pdf",
+		},
+	}
+	if len(parsed.Items) != len(want) {
+		t.Fatalf("item count: got %d want %d\n%s", len(parsed.Items), len(want), out)
+	}
+	for i, it := range parsed.Items {
+		if it.XMLName.Local != want[i].kind || it.Title != want[i].title || it.Path != want[i].path {
+			t.Fatalf("item %d: got kind=%q title=%q path=%q, want kind=%q title=%q path=%q",
+				i, it.XMLName.Local, it.Title, it.Path, want[i].kind, want[i].title, want[i].path)
+		}
+	}
+}

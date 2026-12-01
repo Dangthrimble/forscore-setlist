@@ -31,9 +31,45 @@ Setlist items are classified as:
 | `bookmark` | `Bookmark` / type fields |
 | `placeholder` | `Placeholder` |
 
+Classification checks `Placeholder` first, then bookmark markers, then a `.pdf`
+`FilePath`.
+
 ### `txt2open4ss`
 
 Blank and whitespace-only lines are skipped. Each non-blank line becomes a `<placeholder title="..." />`.
+
+## Open Setlist output
+
+Both commands write an Open Setlist document that forScore 12 and later can
+import:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<forScore kind="setlist" version="1.0" title="Setlist title">
+	<score title="Score title" path="score.pdf" />
+	<bookmark title="Bookmark title" path="score.pdf" />
+	<placeholder title="Placeholder title" />
+</forScore>
+```
+
+The root element must be `forScore` with `kind="setlist"` and `version="1.0"`.
+The `title` attribute becomes the setlist name. Child elements are:
+
+| Element | Attributes | Notes |
+|---------|------------|-------|
+| `score` | `path` required; `title` optional | `title` is the placeholder text if forScore cannot find the score |
+| `bookmark` | `path` and `title` required | forScore matches both values against an existing bookmark |
+| `placeholder` | `title` required | A text placeholder with no score |
+
+forScore matches score entries by `path`, and bookmark entries by both `path`
+and `title`. It tries an exact match first, then a case-insensitive match, then a
+diacritics- and case-insensitive match.
+
+Native setlists distinguish an **item bookmark**, which covers a page range and
+behaves like a virtual score, from a **page bookmark**, which points to a single
+page. Open Setlist 1.0 has no attributes for the native `First Page` and
+`Last Page` fields, so both kinds become `<bookmark>` elements and forScore
+matches the existing bookmark by path and title. The page range is not recreated.
 
 ## Input limits
 
